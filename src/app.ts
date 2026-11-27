@@ -6,7 +6,6 @@ import authRoutes from "./routes/authRoutes";
 import userRoutes from "./routes/userRoutes";
 import courseRoutes from "./routes/courseRoutes";
 import { errorHandler } from "./middlewares/erorHandler";
-import { limiter } from "./middlewares/rateLimiter";
 import helmet from "helmet";
 import cors from "cors";
 import healthRoutes from "./routes/healthRoutes";
@@ -23,8 +22,6 @@ app.use(cors({
 app.use(helmet());
 
 app.use(express.json());
-
-app.use(limiter);
 
 // Inicializa o Passport
 app.use(passport.initialize());
