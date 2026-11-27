@@ -2,13 +2,11 @@ import { Router } from "express";
 import passport from "passport";
 
 import jwt from "jsonwebtoken";
-import { limiter } from "../middlewares/rateLimiter";
 
 const router = Router();
 
 router.post(
   "/login",
-  limiter,
 
   passport.authenticate("local", {
     session: false
